@@ -22,9 +22,12 @@
 
   <!-- Hero -->
   <section class="hero">
-    <img src="assets/techtower.jpeg">
+    <img src="assets/web/techtower-1920.webp"
+      srcset="assets/web/techtower-960.webp 960w, assets/web/techtower-1920.webp 1920w"
+      sizes="(max-width: 890px) 890px, 100vw" width="1920" height="1080"
+      fetchpriority="high" alt="Georgia Tech historical marker in front of Tech Tower">
     <div class="hero-text">
-      <h1>Josh Forden Graduation Photos 🤙</h1>
+      <h1><span>Josh Forden</span> <span>Graduation</span> <span>Photos</span></h1>
       <!-- <p>Josh Forden</p> -->
     </div>
   </section>
@@ -32,13 +35,15 @@
   <!-- Bio -->
   <section class="bio">
     <div class="bio-container">
-      <img src="assets/josh_grad_headshot_resized.jpg" alt="Josh Forden" class="bio-photo">
+      <img src="assets/web/josh-headshot-250.webp"
+        srcset="assets/web/josh-headshot-250.webp 250w, assets/web/josh-headshot-500.webp 500w"
+        sizes="250px" width="500" height="750" decoding="async" alt="Josh Forden" class="bio-photo">
       <div class="bio-content">
         <h3>Hi, I'm Josh! </h3>
         <p>I'm based in Atlanta, GA and have over 9 years of professional photo experience. I capture candid graduation, event, and lifestyle photos.</p>
-        <p>Check out my Instagram:</p>
+        <p>Check out my work!</p>
         <a href="https://www.instagram.com/joshspeople_/" target="_blank" rel="noopener" class="insta-link">@joshspeople_</a>
-        <a href="#book"><strong>Book a session!</strong></a>
+        <a href="#book" class="booking-link" id="bio-booking-link">Book a Session</a>
       </div>
     </div>
   </section>
@@ -89,19 +94,21 @@
   </section>
 
   <!-- Book -->
-  <section class="book" id="book">
-    <h2>Book a Session</h2>
+  <section class="book" id="book" tabindex="-1" aria-labelledby="book-heading">
+    <h2 id="book-heading">Book a Session</h2>
     <p>Text me to book a session!</p>
-    <p class="phone">(630) 730-6867</p>
+    <a class="phone" href="sms:+16307306867" aria-label="Text Josh at (630) 730-6867">(630) 730-6867</a>
   </section>
 
+  <a href="#book" class="booking-link booking-link--floating" id="floating-booking-link" inert>Book a Session</a>
+
   <!-- Lightbox -->
-  <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
-    <button class="lightbox-prev" onclick="prevPhoto()">&#8249;</button>
-    <img id="lightbox-img" src="" alt="Photo">
-    <button class="lightbox-next" onclick="nextPhoto()">&#8250;</button>
-  </div>
+  <dialog class="lightbox" id="lightbox" aria-label="Portfolio photo viewer">
+    <button class="lightbox-close" type="button" aria-label="Close photo" autofocus>&times;</button>
+    <button class="lightbox-prev" type="button" aria-label="Previous photo"></button>
+    <img id="lightbox-img" alt="">
+    <button class="lightbox-next" type="button" aria-label="Next photo"></button>
+  </dialog>
 
   <script src="script.js"></script>
 </body>
